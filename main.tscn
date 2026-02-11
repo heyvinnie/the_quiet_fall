@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c6bgaj2jcaeu2"]
+
+[ext_resource type="PackedScene" uid="uid://chqwscad24jok" path="res://entities/prototype/Player/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://c1p0606hpee8o" path="res://entities/prototype/Camera/camera_pivot.tscn" id="2_0xm2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(0.41215247, 0.41215247, 0.41215247, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
+material = SubResource("StandardMaterial3D_ig7tw")
+size = Vector3(100, 1, 100)
+
+[node name="Main" type="Node3D" unique_id=239058525]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=79770637]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1139295057]
+shape = SubResource("BoxShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=567046812]
+mesh = SubResource("BoxMesh_0xm2m")
+
+[node name="Player" parent="." unique_id=1470544554 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1129977691]
+transform = Transform3D(0.5168173, -0.64389306, 0.5641823, 0, 0.65901774, 0.7521274, -0.85609573, -0.38871244, 0.34059176, 11.24037, 14.82312, 11.080139)
+
+[node name="GameCamera" parent="." unique_id=360972259 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9872589, 0)

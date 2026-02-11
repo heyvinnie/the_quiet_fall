@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://chqwscad24jok"]
+
+[ext_resource type="Script" uid="uid://n017adxpptoh" path="res://entities/prototype/Player/Player.cs" id="1_mfn2b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h3k02"]
+size = Vector3(0.5, 1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mfn2b"]
+size = Vector3(0.5, 1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gtnsg"]
+albedo_color = Color(2.0816549e-06, 0.42727596, 0.16146868, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=2142829379]
+script = ExtResource("1_mfn2b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1904278184]
+shape = SubResource("BoxShape3D_h3k02")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1078300648]
+mesh = SubResource("BoxMesh_mfn2b")
+surface_material_override/0 = SubResource("StandardMaterial3D_gtnsg")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=949326608]
